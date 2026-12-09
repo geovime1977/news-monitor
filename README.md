@@ -36,3 +36,22 @@ news-monitor/
 ```
 
 *Desenvolvido por Geovane Virmecati*
+
+## Exemplos de Uso
+
+### Instalação
+```bash
+uv venv && uv pip install -r requirements.txt
+```
+
+### Executar
+```bash
+uvicorn main:app --reload --port 8000
+# docs: http://localhost:8000/docs
+```
+
+### Benchmark
+<!-- TODO: adicionar métricas de desempenho -->
+
+### Caso Real
+<!-- TODO: adicionar caso real de aplicação -->
