@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monitor Geopolítico</title>
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css?v=2" />
 </head>
 <body>
 
@@ -19,6 +19,7 @@
     </div>
     <div class="header-right">
       <div id="stats-bar" class="stats-bar"></div>
+      <label class="ia-label">IA <select id="ia" class="filter-btn" aria-label="IA que faz a análise"></select></label>
       <button id="fetch-btn" class="btn btn-primary" onclick="fetchNews()">
         <span id="fetch-icon">↻</span> Buscar Notícias
       </button>
@@ -69,6 +70,6 @@
 <!-- Toast -->
 <div id="toast" class="toast"></div>
 
-<script src="/app.js"></script>
+<script src="/app.js?v=2"></script>
 </body>
 </html>

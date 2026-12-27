@@ -1,7 +1,5 @@
 fastapi
 uvicorn[standard]
 feedparser
-openai
 sqlalchemy
 python-dateutil
-python-dotenv

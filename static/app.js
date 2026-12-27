@@ -8,6 +8,7 @@ const analysisCache = new Map(); // newsId → analysis object
 
 document.addEventListener('DOMContentLoaded', () => {
   loadNews();
+  loadIas();
   document.getElementById('modal').addEventListener('click', e => {
     if (e.target === e.currentTarget) closeModal();
   });
@@ -15,6 +16,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeModal();
   });
 });
+
+// ── IAs e envio para o Motor de Apresentação ──────────────────────────────────
+
+const ESTUDIO = `${location.protocol}//${location.hostname}:8500/Estudio`;
+
+async function loadIas() {
+  const sel = document.getElementById('ia');
+  const d = await (await fetch('/api/ias')).json();
+  sel.innerHTML = d.ias.map(n => `<option ${n === d.padrao ? 'selected' : ''}>${esc(n)}</option>`).join('');
+}
+
+function linkEstudio(id) {
+  return `<a class="btn btn-outline" href="${ESTUDIO}?noticia=${id}" target="_blank" rel="noopener">Criar peça</a>`;
+}
 
 // ── Fetch news from RSS ───────────────────────────────────────────────────────
 
@@ -94,6 +109,7 @@ function renderNews(filter) {
           <span class="card-source">${esc(n.source)}</span>
           ${n.published_at ? ` · ${fmtDate(n.published_at)}` : ''}
         </div>
+        ${linkEstudio(n.id)}
         ${n.analyzed
           ? `<button class="btn-green" onclick="viewAnalysis(${n.id})">Ver Análise</button>`
           : `<button class="btn-outline btn" onclick="analyzeNews(${n.id})" id="analyze-${n.id}">Analisar</button>`}
@@ -125,7 +141,7 @@ async function analyzeNews(newsId) {
   btn.textContent = 'Analisando…';
 
   try {
-    const res = await fetch(`/api/news/${newsId}/analyze`, { method: 'POST' });
+    const res = await fetch(`/api/news/${newsId}/analyze?ia_nome=${encodeURIComponent(document.getElementById('ia').value)}`, { method: 'POST' });
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: 'Erro desconhecido' }));
       throw new Error(err.detail || 'Erro na análise');
@@ -220,6 +236,7 @@ function showModal(a) {
       <div class="section-title">✍️ Texto para Postagem</div>
       <div class="post-box" id="post-text">${esc(a.texto_postagem || '—')}</div>
       <button class="copy-btn" id="copy-btn" onclick="copyPost()">📋 Copiar Texto</button>
+      ${linkEstudio(a.news_id)}
     </div>`;
 
   const modal = document.getElementById('modal');

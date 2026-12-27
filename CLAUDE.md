@@ -39,3 +39,7 @@ Regras globais: `~/.claude/rules/seguranca.md`.
 - **Dono do projeto:** Geovane Virmecati
 - **Dados sensíveis:** <!-- TODO: listar se aplicável -->
 - **Variáveis de ambiente:** .env (ver .env.example)
+
+## Módulo comum
+
+`eixo_comum/` é cópia de `~/projetos/eixo-comum`. Não editar aqui: alterar lá e rodar `python3 sincronizar.py --gravar`.

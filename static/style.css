@@ -234,3 +234,8 @@ hr.divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast.success { border-color: var(--green); }
 .toast.error   { border-color: var(--red); }
+
+/* IA e envio ao estúdio */
+.ia-label { font-size: .8rem; display: inline-flex; align-items: center; gap: .4rem; }
+a.btn { text-decoration: none; }
+.card-footer { flex-wrap: wrap; gap: .5rem; }

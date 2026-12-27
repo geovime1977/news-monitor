@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from analyzer import analyze_news
 from database import Analysis, News, get_db, init_db
+from eixo_comum import ia
 from news_fetcher import fetch_all_feeds
 
 
@@ -60,7 +61,7 @@ def list_news(
 # ── Analyses ──────────────────────────────────────────────────────────────────
 
 @app.post("/api/news/{news_id}/analyze")
-def analyze_endpoint(news_id: int, db: Session = Depends(db_session)):
+def analyze_endpoint(news_id: int, ia_nome: str = "", db: Session = Depends(db_session)):
     news = db.query(News).filter(News.id == news_id).first()
     if not news:
         raise HTTPException(status_code=404, detail="Notícia não encontrada")
@@ -69,8 +70,10 @@ def analyze_endpoint(news_id: int, db: Session = Depends(db_session)):
     if existing:
         return existing.to_dict()
 
+    if ia_nome and ia_nome not in ia.disponiveis():
+        raise HTTPException(status_code=400, detail="IA não disponível neste computador")
     try:
-        result = analyze_news(news.to_dict())
+        result = analyze_news(news.to_dict(), ia_nome)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
 
@@ -79,6 +82,11 @@ def analyze_endpoint(news_id: int, db: Session = Depends(db_session)):
     db.commit()
     db.refresh(analysis)
     return analysis.to_dict()
+
+
+@app.get("/api/ias")
+def list_ias():
+    return {"ias": ia.disponiveis(), "padrao": ia.atual()}
 
 
 @app.get("/api/analyses")

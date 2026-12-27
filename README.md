@@ -55,3 +55,13 @@ uvicorn main:app --reload --port 8000
 
 ### Caso Real
 <!-- TODO: adicionar caso real de aplicação -->
+
+## Da notícia à peça
+
+Escolha a IA no alto da tela e clique em "Analisar". O botão "Criar peça" abre a notícia no Estúdio do motor-apresentacao (porta 8500), que precisa estar ligado.
+
+## Escolha da IA
+
+Na tela você escolhe entre Claude Code (assinatura), Gemini, Groq, OpenRouter e Cloudflare (planos gratuitos com limite), OpenAI (paga, nunca escolhida sozinha) e IA local (Ollama, sem internet). As chaves ficam só neste computador, em `~/.config/eixo/ia.env`, e valem para todos os apps.
+
+IA sem pesquisa na web erra referência, lei e número com aparência de certeza. O app avisa: confira cada um.
